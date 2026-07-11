@@ -22,7 +22,7 @@ Each sample is a **normalized color-coded plan** paired with a **structured Engl
 | `dataset/01.txt … 63.txt` | Structured prompt for the matching image |
 | `sample_list.xlsx` | Sample catalogue: name, courtyard type, site area, construction date, era |
 
-- **63 samples**: 25 traditional + 38 contemporary; by structure 17 single-courtyard / 22 double-courtyard / 24 multi-courtyard.
+- **63 samples**: 25 traditional + 38 contemporary.
 - Images contain **only the authors' own normalized color-block redrawings** — no copyrighted original plan scans are distributed.
 
 ### Color encoding
@@ -40,7 +40,7 @@ Plan elements are grouped into two categories (11 element types). Each element h
 | Natural | Rockery 假山山石 | `rockery` | 255,10,10 |
 | Natural | Lawn 草地 | `lawn` | 0,220,0 |
 | Natural | Vegetation 植被 | `vegetation` | 0,127,0 |
-| Natural | Paved ground 硬质铺地 | `paved ground` | 210,210,210 |
+| Natural | Stone paving 硬质铺地 | `stone paving` | 210,210,210 |
 
 ### Prompt structure
 Prompts are assembled in a fixed order so each image maps to a complete spatial-prototype description:
@@ -52,16 +52,16 @@ Lingnan courtyard garden, architectural plan, <era>, <spatial structure>,
 
 Controlled vocabulary:
 - **Era**: `traditional` / `modern`
-- **Spatial structure**: `single-courtyard` / `double-courtyard` / `multi-courtyard`
-- **Organization**: `parallel` / `serial` / `staggered` / `composite arrangement`
-- **Courtyard type**: `flat` / `water` / `water-rock` / `rock courtyard`
-- **Elements**: the 11 labels above
+- **Spatial structure**: `single-courtyard layout` / `double-courtyard layout` / `multi-courtyard layout`
+- **Organization**: `parallel arrangement` / `serial arrangement` / `staggered arrangement` / `composite arrangement`
+- **Courtyard type**: `flat courtyard` / `water courtyard` / `water-rock courtyard` / `rock courtyard`
+- **Elements**: `hall`; `residential room`; `tower`; `garden pavilion`; `covered corridor`; `partition wall`; `water feature`; `rockery`; `lawn`; `vegetation`; `stone paving`
 
 ### Contributions
 - **First structured, color-coded plan dataset dedicated to Lingnan courtyard gardens**, filling a gap left by prior work focused on Jiangnan or generic Chinese gardens.
 - **Theory-grounded element taxonomy** derived from *Yuan Ye* and *Lingnan Garden*, rather than ad-hoc element merging.
 - **Two-layer semantics** — a normalized image plus a structured prompt encoding courtyard identification, type, and organization — making the data directly usable for text-conditioned generation (e.g. LoRA fine-tuning) and for quantitative element-ratio evaluation.
-- **Clean, near-noise-free labels** (manually annotated; <1% unclassifiable pixels under ΔE nearest-neighbor classification).
+- **Normalized controlled vocabulary** for structured prompts, with labels aligned to the annotation framework used in the accompanying manuscript.
 
 ### Limitations & roadmap
 **Limitations**
@@ -96,7 +96,7 @@ Released under **[CC BY-NC 4.0](LICENSE)**: free to share and adapt for non-comm
 | `dataset/01.txt … 63.txt` | 与图对应的结构化提示词 |
 | `sample_list.xlsx` | 样本清单：名称、庭园类型、占地面积、建成时间、所属时代 |
 
-- **63 例样本**：传统 25 例 + 现代 38 例；按结构分为单庭 17、双庭 22、多庭 24。
+- **63 例样本**：传统 25 例 + 现代 38 例。
 - 仓库仅发布**作者自绘的归一化色块图**，不包含任何受版权保护的原始平面扫描件。
 
 ### 色块编码
@@ -110,11 +110,18 @@ Lingnan courtyard garden, architectural plan, <时代>, <空间结构>,
 <组织方式>, <庭院类型>, <构成要素...>
 ```
 
+受控词表：
+- **时代**：`traditional` / `modern`
+- **空间结构**：`single-courtyard layout` / `double-courtyard layout` / `multi-courtyard layout`
+- **组织方式**：`parallel arrangement` / `serial arrangement` / `staggered arrangement` / `composite arrangement`
+- **庭院类型**：`flat courtyard` / `water courtyard` / `water-rock courtyard` / `rock courtyard`
+- **构成要素**：`hall`; `residential room`; `tower`; `garden pavilion`; `covered corridor`; `partition wall`; `water feature`; `rockery`; `lawn`; `vegetation`; `stone paving`
+
 ### 数据集贡献
 - **首个面向机器学习、专门针对岭南庭园的结构化色块平面数据集**，补足了既有研究多集中于江南或泛化中国园林的空白。
 - **理论支撑的要素分类体系**：依据《园冶》与《岭南庭园》梳理，而非随意归并要素。
 - **双层语义**：归一化图 + 结构化提示词（编码庭院识别、类型与组织），可直接用于文本条件生成（如 LoRA 微调）与要素占比定量评价。
-- **标签洁净、近乎无噪**：人工标注，ΔE 最近邻分类下不可归类像素低于 1%。
+- **受控词表规范化**：结构化提示词标签已与配套论文中的标注框架保持一致。
 
 ### 不足与迭代方向
 **不足**
