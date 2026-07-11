@@ -22,7 +22,7 @@ Each sample is a **normalized color-coded plan** paired with a **structured Engl
 | `dataset/01.txt … 63.txt` | Structured prompt for the matching image |
 | `sample_list.xlsx` | Sample catalogue: name, courtyard type, site area, construction date, era |
 
-- **63 samples**: 25 traditional + 38 contemporary.
+- **63 samples**: 25 traditional + 38 contemporary; by structure 17 single-courtyard / 23 double-courtyard / 23 multi-courtyard.
 - Images contain **only the authors' own normalized color-block redrawings** — no copyrighted original plan scans are distributed.
 
 ### Color encoding
@@ -96,7 +96,7 @@ Released under **[CC BY-NC 4.0](LICENSE)**: free to share and adapt for non-comm
 | `dataset/01.txt … 63.txt` | 与图对应的结构化提示词 |
 | `sample_list.xlsx` | 样本清单：名称、庭园类型、占地面积、建成时间、所属时代 |
 
-- **63 例样本**：传统 25 例 + 现代 38 例。
+- **63 例样本**：传统 25 例 + 现代 38 例；按结构分为单庭 17、双庭 23、多庭 23。
 - 仓库仅发布**作者自绘的归一化色块图**，不包含任何受版权保护的原始平面扫描件。
 
 ### 色块编码
