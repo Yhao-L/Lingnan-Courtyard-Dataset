@@ -11,7 +11,7 @@
 ## English
 
 ### Overview
-This dataset accompanies the study *"A Structured Translation Framework and Generative Evaluation of Lingnan Garden Spatial Layout for Machine-Learning Generation."* It encodes the plan layouts of 63 representative Lingnan courtyard gardens — spanning traditional (Qing-to-Republican private gardens) and contemporary (post-1950s Lingnan architecture with courtyard character) examples — into a unified, machine-learnable visual-and-semantic format.
+This dataset accompanies the study *"Structured Translation and Generative Evaluation of Lingnan Garden Spatial Layouts for Machine-Learning Generation."* It encodes the plan layouts of 63 representative Lingnan courtyard gardens — spanning traditional (Qing-to-Republican private gardens) and modern (post-1950s Lingnan architecture with courtyard character) examples — into a unified, machine-learnable visual-and-semantic format.
 
 Each sample is a **normalized color-coded plan** paired with a **structured English prompt** that describes its era, spatial structure, courtyard organization, courtyard type, and constituent elements.
 
@@ -22,7 +22,7 @@ Each sample is a **normalized color-coded plan** paired with a **structured Engl
 | `dataset/01.txt … 63.txt` | Structured prompt for the matching image |
 | `sample_list.xlsx` | Sample catalogue: name, courtyard type, site area, construction date, era |
 
-- **63 samples**: 25 traditional + 38 contemporary; by structure 17 single-courtyard / 23 double-courtyard / 23 multi-courtyard.
+- **63 samples**: 25 traditional + 38 modern; by structure 17 single-courtyard / 23 double-courtyard / 23 multi-courtyard.
 - Images contain **only the authors' own normalized color-block redrawings** — no copyrighted original plan scans are distributed.
 
 ### Color encoding
@@ -59,19 +59,19 @@ Controlled vocabulary:
 
 ### Contributions
 - **First structured, color-coded plan dataset dedicated to Lingnan courtyard gardens**, filling a gap left by prior work focused on Jiangnan or generic Chinese gardens.
-- **Theory-grounded element taxonomy** derived from *Yuan Ye* and *Lingnan Garden*, rather than ad-hoc element merging.
-- **Two-layer semantics** — a normalized image plus a structured prompt encoding courtyard identification, type, and organization — making the data directly usable for text-conditioned generation (e.g. LoRA fine-tuning) and for quantitative element-ratio evaluation.
+- **Theory-grounded structured annotation** based on the courtyard-centered compositional logic articulated by Xia Changshi and Mo Bozhi: courtyard units, spatial structure, organization mode, courtyard type, and constituent elements are distinguished through plan-readable criteria.
+- **Multimodal, five-layer semantics** — a normalized image is paired with a structured prompt encoding period style, spatial structure, organization mode, courtyard type, and constituent elements — making the data directly usable for text-conditioned generation (e.g. LoRA fine-tuning) and quantitative element-proportion evaluation.
 - **Normalized controlled vocabulary** for structured prompts, with labels aligned to the annotation framework used in the accompanying manuscript.
 
 ### Limitations & roadmap
 **Limitations**
 - Small scale (63 samples) and uneven sourcing across eras and organization types.
 - Normalization to color blocks discards scale, material, and spatial-experience information.
-- Underrepresentation of some organization types (parallel/serial double-courtyard), which weakens controllable generation for those classes.
+- Serial organization (2 samples) and the rock-courtyard type (3 samples) are underrepresented, limiting reliable control for these low-frequency configurations.
 
 **Planned iterations**
 - Expand sample count and rebalance across era / structure / organization.
-- Add complementary annotations (e.g. graph-structured layouts for space-syntax-style evaluation).
+- Add graph-structured or hierarchical semantic annotations and introduce verifiable relational constraints during generation or screening.
 - Explore finer conditioning (boundary, scale) to improve stability on complex composite layouts.
 
 ### License
@@ -85,7 +85,7 @@ Released under **[CC BY-NC 4.0](LICENSE)**: free to share and adapt for non-comm
 ## 中文
 
 ### 简介
-本数据集为论文《面向机器学习生成的岭南庭园空间布局转译框架与生成评价》的配套数据。它将 63 例典型岭南庭园的平面布局——涵盖传统（清代至民国私家庭园）与现代（20 世纪 50 年代以来具庭园特征的岭南建筑）两类——编码为统一、可供机器学习的视觉与语义格式。
+本数据集为论文《面向机器学习生成的岭南庭园空间布局结构化转译与生成评价》的配套数据。它将 63 例典型岭南庭园的平面布局——涵盖传统（清代至民国私家庭园）与现代（20 世纪 50 年代以来具庭园特征的岭南建筑）两类——编码为统一、可供机器学习的视觉与语义格式。
 
 每个样本由一张**归一化色块编码图**与一段**结构化英文提示词**配对组成，提示词描述其时代风格、空间结构、庭院组织方式、庭院类型与构成要素。
 
@@ -119,19 +119,19 @@ Lingnan courtyard garden, architectural plan, <时代>, <空间结构>,
 
 ### 数据集贡献
 - **首个面向机器学习、专门针对岭南庭园的结构化色块平面数据集**，补足了既有研究多集中于江南或泛化中国园林的空白。
-- **理论支撑的要素分类体系**：依据《园冶》与《岭南庭园》梳理，而非随意归并要素。
-- **双层语义**：归一化图 + 结构化提示词（编码庭院识别、类型与组织），可直接用于文本条件生成（如 LoRA 微调）与要素占比定量评价。
+- **理论支撑的结构化标注**：依据夏昌世、莫伯治关于岭南庭园以庭院为基本单元的构成逻辑，通过可从平面图中识读的标准区分庭院单元、空间结构、组织方式、庭院类型与构成要素。
+- **图文多模态与五层语义**：归一化图与结构化提示词配对，提示词编码时代风格、空间结构、组织方式、庭院类型与构成要素，可直接用于文本条件生成（如 LoRA 微调）与要素占比定量评价。
 - **受控词表规范化**：结构化提示词标签已与配套论文中的标注框架保持一致。
 
 ### 不足与迭代方向
 **不足**
 - 样本量有限（63 例），且各时代、各组织方式来源分布不均。
 - 色块归一化舍去了尺度、材料与空间体验信息。
-- 部分组织方式（并排、串列双庭）样本偏少，对应类别的可控生成较弱。
+- 串列式组织仅有 2 例、山石庭院类型仅有 3 例，对这些低频配置的生成控制仍受限制。
 
 **后续迭代**
 - 扩充样本量，并在时代 / 结构 / 组织维度上重新平衡。
-- 补充图结构等量化标注，引入空间句法类评价。
+- 补充图结构或分层语义标注，并在生成或筛选阶段引入可验证的关系约束。
 - 探索更精细的条件控制（边界、尺度），提升复杂综合布局的生成稳定性。
 
 ### 许可协议
