@@ -11,7 +11,7 @@
 ## English
 
 ### Overview
-This dataset accompanies the study *"Structured Translation and Generative Evaluation of Lingnan Garden Spatial Layouts for Machine-Learning Generation."* It encodes the plan layouts of 63 representative Lingnan courtyard gardens — spanning traditional (Qing-to-Republican private gardens) and modern (post-1950s Lingnan architecture with courtyard character) examples — into a unified, machine-learnable visual-and-semantic format.
+This dataset accompanies the study *"Structured Semantic Translation and Diffusion-Based Generation of Lingnan Courtyard Garden Spatial Layouts: A Multi-Level Evaluation Framework."* It encodes the plan layouts of 63 representative Lingnan courtyard gardens — spanning traditional (Qing-to-Republican private gardens) and modern (post-1950s Lingnan architecture with courtyard character) examples — into a unified, machine-learnable visual-and-semantic format.
 
 Each sample is a **normalized color-coded plan** paired with a **structured English prompt** that describes its era, spatial structure, courtyard organization, courtyard type, and constituent elements.
 
