@@ -1,141 +1,163 @@
-# Lingnan Courtyard Dataset 岭南庭园结构化色块数据集
+# Lingnan Courtyard Dataset & ComfyUI Workflow
 
-[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
+**岭南庭园数据集与布局生成工作流**
 
-> A structured, color-coded plan dataset of Lingnan (岭南) courtyard gardens, built for machine-learning generation and evaluation of regional garden spatial layouts.
+[Dataset · 63 组图文](dataset/) · [Catalogue · 样本清单](sample_list.xlsx) · [ComfyUI JSON · 工作流](workflow/Lingnan_Courtyard.json) · [Inputs · 示例输入](workflow/input/) · [Weights · 微调权重](https://github.com/Yhao-L/Lingnan-Courtyard-Dataset/releases/tag/v1.0.0) · [Paper · 数据集论文](https://doi.org/10.3390/buildings16173549)
+
+本项目收录 63 例岭南庭园的标准化色块平面与结构化英文描述，并提供一个可在 ComfyUI 中编辑的布局生成工作流。设计者可以先用文字和用地底图探索布局，再加入庭院范围图，推敲各庭院的位置与尺度。
+
+This repository pairs 63 color-coded plans of Lingnan courtyard gardens with structured English prompts. A single editable ComfyUI graph supports two ways to explore a layout on the same site. Start with a text description and site boundary, or add a map of the intended courtyard locations and sizes.
+
+> **运行条件 · Model access**
 >
-> 面向机器学习生成与评价的岭南庭园平面布局结构化色块数据集。
+> JSON 可直接导入 ComfyUI。请自行准备 Stable Diffusion 1.5 基础模型。两种模式均需岭南庭园 LoRA，联合控制还需 E07 ControlNet。可在[模型下载表](#weights)分别下载，也可前往 [GitHub Releases · v1.0.0](https://github.com/Yhao-L/Lingnan-Courtyard-Dataset/releases/tag/v1.0.0)。
+>
+> The graph imports directly into ComfyUI. Supply your own Stable Diffusion 1.5 base checkpoint. Both modes require the Lingnan LoRA. Joint control also requires the E07 ControlNet. Download each file from the [model table](#weights) or [GitHub Releases · v1.0.0](https://github.com/Yhao-L/Lingnan-Courtyard-Dataset/releases/tag/v1.0.0).
 
----
+## 01　广府园北部庭园 · Example 37
 
-## English
+| 用地底图 · Site | 庭院范围 · Courtyard map | 原园平面 · Dataset reference |
+|:---:|:---:|:---:|
+| [<img src="workflow/input/G037_base.png" width="225" alt="用地底图，黑色为可生成范围">](workflow/input/G037_base.png) | [<img src="workflow/input/G037_control.png" width="225" alt="两个白色区域标示并排双庭">](workflow/input/G037_control.png) | [<img src="dataset/37.png" width="225" alt="广州市文化馆广府园北部庭园原园色块平面">](dataset/37.png) |
+| A 和 B 共用 · Both modes | 仅 B 使用 · B only | 只供比较 · Reference only |
 
-### Overview
-This dataset accompanies the study *"Structured Semantic Translation and Diffusion-Based Generation of Lingnan Courtyard Garden Spatial Layouts: A Multi-Level Evaluation Framework."* It encodes the plan layouts of 63 representative Lingnan courtyard gardens — spanning traditional (Qing-to-Republican private gardens) and modern (post-1950s Lingnan architecture with courtyard character) examples — into a unified, machine-learnable visual-and-semantic format.
+广州市文化馆广府园北部庭园为双庭并排布局。保持用地、文字和随机种子不变，分别启用和旁路庭院范围控制，即可比较两种方案中庭院的位置与形态。右侧为数据集原园色块图，生成时不输入模型。
 
-Each sample is a **normalized color-coded plan** paired with a **structured English prompt** that describes its era, spatial structure, courtyard organization, courtyard type, and constituent elements.
+The example uses two side-by-side courtyards in the northern garden of Guangfu Garden, Guangzhou Cultural Center. Switch the courtyard map on and off with the same site, text and seed to compare how the two courtyards are placed. The right-hand plan is a reference from the dataset. It is never used as a generation input.
 
-### What's inside
-| Path | Content |
-|---|---|
-| `dataset/01.png … 63.png` | Normalized color-coded plan images (512×512, white background) |
-| `dataset/01.txt … 63.txt` | Structured prompt for the matching image |
-| `sample_list.xlsx` | Sample catalogue: name, courtyard type, site area, construction date, era |
+## 02　工作流 · ComfyUI workflow
 
-- **63 samples**: 25 traditional + 38 modern; by structure 17 single-courtyard / 23 double-courtyard / 23 multi-courtyard.
-- Images contain **only the authors' own normalized color-block redrawings** — no copyrighted original plan scans are distributed.
+### 导入与运行 · Quick start
 
-### Color encoding
-Plan elements are grouped into two categories (11 element types). Each element has a fixed RGB code so areas can be measured directly by pixel counting.
+**中文**
 
-| Category | Element | Label | RGB |
+1. 下载 [Lingnan_Courtyard.json](workflow/Lingnan_Courtyard.json) 和 [用地底图](workflow/input/G037_base.png)、[庭院范围图](workflow/input/G037_control.png)。在 GitHub 文件页选择 **Download raw file**。将两幅 PNG 放入 `ComfyUI/input/`，或在对应节点上传。
+2. 按下表放置权重并刷新模型列表。将 JSON 拖入 ComfyUI 画布，核对两个图像预览和三个模型文件名。所有计算节点均为 ComfyUI 内置节点。
+3. 默认使用 **B 联合控制**。如只需 **A 语义控制**，选中紫色的“范围控制”节点（#52），右键选择 **Bypass / 旁路**，或按 `Ctrl+B`（macOS 用 `⌘B`）。再次切换即可恢复 B。两种模式都保留用地掩膜。
+4. 点击 **运行 / Run**。原始解码平面保存至 `ComfyUI/output/Lingnan/`。左侧设计任务单供记录构思。实际参与生成的英文描述填在绿色的“语义条件”节点（#6）。
+
+**English**
+
+1. Download the [workflow JSON](workflow/Lingnan_Courtyard.json), [site PNG](workflow/input/G037_base.png) and [courtyard PNG](workflow/input/G037_control.png) using **Download raw file**. Copy the PNGs to `ComfyUI/input/` or upload them in the image nodes.
+2. Install the weights listed below and refresh the model list. Drop the JSON onto the canvas. Check the two image previews and model selectors. No custom nodes or separate app are required.
+3. **B · Joint control** is on by default. For **A · Semantic control**, select the purple node (#52, `ControlNetApplyAdvanced`) and choose **Bypass** or press `Ctrl+B` (`⌘B` on macOS). Toggle it again to restore B. Both modes keep the site mask.
+4. Select **Run**. The decoded PNG goes to `ComfyUI/output/Lingnan/`. Edit the English prompt at #6. The design brief on the left is a note for the designer and has no effect on generation.
+
+<a id="weights"></a>
+
+### 权重下载与放置位置 · Weights and installation
+
+| 模型 · Model | 下载 · Download | 相对于 ComfyUI 根目录 · Relative path | 模式 · Mode |
 |---|---|---|---|
-| Architectural | Hall 厅堂 | `hall` | sunlit 100,100,100 / shaded 55,55,55 / gable 255,100,100 |
-| Architectural | Residential room 居室 | `residential room` | sunlit 120,120,120 / shaded 55,55,55 |
-| Architectural | Tower 楼阁 | `tower` | inner 55,55,55 / edge 255,55,0 |
-| Architectural | Garden pavilion 亭榭 | `garden pavilion` | 255,255,0 |
-| Architectural | Covered corridor 游廊 | `covered corridor` | 160,0,0 |
-| Architectural | Partition wall 隔墙 | `partition wall` | 0,0,0 |
-| Natural | Water feature 水体 | `water feature` | 0,127,255 |
-| Natural | Rockery 假山山石 | `rockery` | 255,10,10 |
-| Natural | Lawn 草地 | `lawn` | 0,220,0 |
-| Natural | Vegetation 植被 | `vegetation` | 0,127,0 |
-| Natural | Stone paving 硬质铺地 | `stone paving` | 210,210,210 |
+| Stable Diffusion 1.5 | 自行准备 · Supply separately | `models/checkpoints/v1-5-pruned-emaonly.safetensors` | A + B |
+| Lingnan LoRA · 10,080 steps | [LoRA · 31.6 MiB](https://github.com/Yhao-L/Lingnan-Courtyard-Dataset/releases/download/v1.0.0/lingnan_v0.1_10080.safetensors) | `models/loras/lingnan_v0.1_10080.safetensors` | A + B |
+| Courtyard ControlNet · E07, 6,000 steps | [ControlNet · 1.35 GiB](https://github.com/Yhao-L/Lingnan-Courtyard-Dataset/releases/download/v1.0.0/diffusion_pytorch_model.safetensors) | `models/controlnet/diffusion_pytorch_model.safetensors` | B |
 
-### Prompt structure
-Prompts are assembled in a fixed order so each image maps to a complete spatial-prototype description:
+仓库的 ZIP 压缩包包含工作流与示例图。微调权重需单独下载，保留上表中的文件名。放置后，在 #4、#11 和 #51 分别核对基础模型、LoRA 和 ControlNet。
 
+The repository ZIP includes the workflow and example images. Download the trained weights separately and keep the filenames above. Check the base checkpoint at #4, LoRA at #11 and ControlNet at #51.
+
+<details>
+<summary>核对两份微调权重 · Verify the two trained weights (SHA-256)</summary>
+
+不同训练步数的 ControlNet 文件可能同名。请核对下列校验值。若已有同名文件，另存到对应模型文件夹的子目录，然后在节点中重新选择。
+
+Different checkpoints can share the same filename. Check the hashes below. If a name is already in use, save the model in a subfolder and select it in the loader.
+
+```text
+3495479016b13b11fcd0ab4971ba2893d903a506169bc8fb83aa8f6de0f4902e  lingnan_v0.1_10080.safetensors
+b86399b7809c35d80dd3c83872858403a5612e2e1685d86769b19b79bab7e620  diffusion_pytorch_model.safetensors
 ```
-Lingnan courtyard garden, architectural plan, <era>, <spatial structure>,
-<courtyard organization>, <courtyard type(s)>, <constituent elements...>
-```
 
-Controlled vocabulary:
-- **Era**: `traditional` / `modern`
-- **Spatial structure**: `single-courtyard layout` / `double-courtyard layout` / `multi-courtyard layout`
-- **Organization**: `parallel arrangement` / `serial arrangement` / `staggered arrangement` / `composite arrangement`
-- **Courtyard type**: `flat courtyard` / `water courtyard` / `water-rock courtyard` / `rock courtyard`
-- **Elements**: `hall`; `residential room`; `tower`; `garden pavilion`; `covered corridor`; `partition wall`; `water feature`; `rockery`; `lawn`; `vegetation`; `stone paving`
+</details>
 
-### Contributions
-- **First structured, color-coded plan dataset dedicated to Lingnan courtyard gardens**, filling a gap left by prior work focused on Jiangnan or generic Chinese gardens.
-- **Theory-grounded structured annotation** based on the courtyard-centered compositional logic articulated by Xia Changshi and Mo Bozhi: courtyard units, spatial structure, organization mode, courtyard type, and constituent elements are distinguished through plan-readable criteria.
-- **Multimodal, five-layer semantics** — a normalized image is paired with a structured prompt encoding period style, spatial structure, organization mode, courtyard type, and constituent elements — making the data directly usable for text-conditioned generation (e.g. LoRA fine-tuning) and quantitative element-proportion evaluation.
-- **Normalized controlled vocabulary** for structured prompts, with labels aligned to the annotation framework used in the accompanying manuscript.
+### 修改方案 · Explore alternatives
 
-### Limitations & roadmap
-**Limitations**
-- Small scale (63 samples) and uneven sourcing across eras and organization types.
-- Normalization to color blocks discards scale, material, and spatial-experience information.
-- Serial organization (2 samples) and the rock-courtyard type (3 samples) are underrepresented, limiting reliable control for these low-frequency configurations.
-
-**Planned iterations**
-- Expand sample count and rebalance across era / structure / organization.
-- Add graph-structured or hierarchical semantic annotations and introduce verifiable relational constraints during generation or screening.
-- Explore finer conditioning (boundary, scale) to improve stability on complex composite layouts.
-
-### License
-Released under **[CC BY-NC 4.0](LICENSE)**: free to share and adapt for non-commercial purposes with attribution.
-
-### Citation
-> Citation to be added upon publication. If you use this dataset, please cite the accompanying paper (details forthcoming).
-
----
-
-## 中文
-
-### 简介
-本数据集为论文《面向机器学习生成的岭南庭园空间布局结构化转译与生成评价》的配套数据。它将 63 例典型岭南庭园的平面布局——涵盖传统（清代至民国私家庭园）与现代（20 世纪 50 年代以来具庭园特征的岭南建筑）两类——编码为统一、可供机器学习的视觉与语义格式。
-
-每个样本由一张**归一化色块编码图**与一段**结构化英文提示词**配对组成，提示词描述其时代风格、空间结构、庭院组织方式、庭院类型与构成要素。
-
-### 目录内容
-| 路径 | 内容 |
+| 设计意图 · Design question | 调整方式 · Change |
 |---|---|
-| `dataset/01.png … 63.png` | 归一化色块编码图（512×512，白底） |
-| `dataset/01.txt … 63.txt` | 与图对应的结构化提示词 |
-| `sample_list.xlsx` | 样本清单：名称、庭园类型、占地面积、建成时间、所属时代 |
+| 同一构思下比较多个方案 · Compare variants | 保留输入，修改 #3 的种子 · Keep inputs fixed and change the seed at #3. |
+| 比较庭院位置或尺度 · Move or resize a courtyard | 用 B，保持用地、文字和种子不变，替换 #50 的范围图 · In B, replace the map at #50 and keep the site, prompt and seed fixed. |
+| 改变庭院组合 · Change the arrangement | 调整 #6 的描述，使用 B 时同步修改范围图 · Edit #6 and update the map if B is enabled. |
+| 更换地块 · Try another site | 替换 #14 的底图，B 另需与新地块对齐的范围图 · Replace #14 and align the B map with the new site. |
 
-- **63 例样本**：传统 25 例 + 现代 38 例；按结构分为单庭 17、双庭 23、多庭 23。
-- 仓库仅发布**作者自绘的归一化色块图**，不包含任何受版权保护的原始平面扫描件。
+输入图采用 **512 × 512 像素、无透明通道的 RGB PNG**。两图保持相同的方向、缩放和位置。底图中黑色为界内，白色为界外。范围图中白色为庭院，深灰（64）为其余界内区域，黑色为界外和必要的庭间分隔。各灰度值在三个 RGB 通道中相同。若需将输出的界外区域置白，请另存副本并以用地底图为准。
 
-### 色块编码
-平面要素归为建筑、自然两大类共 11 种类型，每种要素设唯一 RGB 编码，便于按像素直接统计面积（编码对照见上方英文表）。
+Use aligned, opaque **512 × 512 RGB PNGs**. In the site image, black marks the site and white marks the exterior. In the courtyard map, white marks courtyards, gray (64) marks the rest of the site, and black marks the exterior and any separating lines. Use equal R, G and B values. To create a white-background evaluation copy, use the site image to identify exterior pixels.
 
-### 提示词结构
-提示词以固定顺序拼接，使每张图对应一段完整的空间原型描述：
+<details>
+<summary>实验设置与核验范围 · Experiment settings and validation</summary>
 
+- ComfyUI 0.5.1 · frontend 1.34.9 · workflow JSON 0.4 · 15 native processing nodes + 1 note.
+- SD 1.5 · LoRA model / CLIP strengths 0.50 / 0.50 · ControlNet strength 1.0, start 0, end 1.
+- Euler · normal · 32 steps · CFG 7 · denoise 0.95 · fixed seed `20261023` · alternate seed `20261022`.
+- 示例沿用联合控制对照实验的文本，在 [37.txt](dataset/37.txt) 的双庭标签后加入 `2 distinct courtyards`。数据集原文保持不变。对比两种控制方式时保持同一文本。
+- The paired experiment adds `2 distinct courtyards` after the double-courtyard tag in [37.txt](dataset/37.txt). The dataset prompt is unchanged.
+- 已在 macOS（MPS）上用上述两份微调权重复测 G037。两种模式分别使用两枚种子，四次运行均生成了 512 × 512 像素的 PNG。各次执行参数与对应实验存档一致，生成图与原 CUDA 环境的输出存在像素差异。
+- Tested both modes on macOS (MPS) with the verified weights and both G037 seeds. All four runs produced 512 × 512 PNGs. The execution settings matched the archived experiments. The outputs differed at pixel level from the original CUDA runs.
+
+</details>
+
+[ComfyUI 工作流使用说明 · Official workflow guide](https://docs.comfy.org/basic-concepts/workflow)
+
+## 03　数据集 · Dataset
+
+数据集以庭院为基本空间单元。每个样本包含一幅作者重绘的色块平面和一份同编号的英文描述。图像统一为 512 × 512 像素，实际比例因场地而异。公开文件不含原始平面扫描件。
+
+Each sample pairs an author-redrawn color-coded plan with an English text file of the same ID. All plans use a 512 × 512 canvas. Physical scale varies by site. The dataset excludes scans of the original plans.
+
+| 文件 · Files | 内容 · Contents |
+|---|---|
+| [dataset/](dataset/) | `01.png` – `63.png` 与同名 `.txt` · 63 image–text pairs |
+| [sample_list.xlsx](sample_list.xlsx) | 案例名称、类型、占地面积、建造年代与时代 · Name, type, site area, construction date and era |
+
+| 维度 · Field | 样本数量 · Number of gardens |
+|---|---|
+| 时代风格 · Era | 传统 Traditional 25 · 现代 Modern 38 |
+| 数量结构 · Layout | 单庭 Single 17 · 双庭 Double 23 · 多庭 Multi 23 |
+| 组织方式 · Arrangement | 并排 Parallel 9 · 串列 Serial 2 · 错列 Staggered 12 · 综合 Composite 23 |
+| 庭院景观类型 · Courtyard type | 平庭 Flat 41 · 水庭 Water 33 · 水石庭 Water-rock 24 · 石庭 Rock 3 |
+
+单庭不标注组织方式。景观类型与构成要素均可多选。串列组织和石庭样本较少，使用时应考虑样本分布对比较结果的影响。
+
+The 46 gardens with two or more courtyards have an arrangement label. Courtyard types and elements can have multiple labels. Serial layouts and rock courtyards have few examples.
+
+### 文本模板 · Prompt template
+
+```text
+Lingnan courtyard garden, architectural plan, <era>, <layout>, <arrangement if applicable>, <courtyard types>, <elements>
 ```
-Lingnan courtyard garden, architectural plan, <时代>, <空间结构>,
-<组织方式>, <庭院类型>, <构成要素...>
-```
 
-受控词表：
-- **时代**：`traditional` / `modern`
-- **空间结构**：`single-courtyard layout` / `double-courtyard layout` / `multi-courtyard layout`
-- **组织方式**：`parallel arrangement` / `serial arrangement` / `staggered arrangement` / `composite arrangement`
-- **庭院类型**：`flat courtyard` / `water courtyard` / `water-rock courtyard` / `rock courtyard`
-- **构成要素**：`hall`; `residential room`; `tower`; `garden pavilion`; `covered corridor`; `partition wall`; `water feature`; `rockery`; `lawn`; `vegetation`; `stone paving`
+- 时代 · Era — `traditional`, `modern`
+- 数量 · Layout — `single-courtyard layout`, `double-courtyard layout`, `multi-courtyard layout`
+- 组织 · Arrangement — `parallel arrangement`, `serial arrangement`, `staggered arrangement`, `composite arrangement`
+- 庭院 · Courtyard — `flat courtyard`, `water courtyard`, `water-rock courtyard`, `rock courtyard`
 
-### 数据集贡献
-- **首个面向机器学习、专门针对岭南庭园的结构化色块平面数据集**，补足了既有研究多集中于江南或泛化中国园林的空白。
-- **理论支撑的结构化标注**：依据夏昌世、莫伯治关于岭南庭园以庭院为基本单元的构成逻辑，通过可从平面图中识读的标准区分庭院单元、空间结构、组织方式、庭院类型与构成要素。
-- **图文多模态与五层语义**：归一化图与结构化提示词配对，提示词编码时代风格、空间结构、组织方式、庭院类型与构成要素，可直接用于文本条件生成（如 LoRA 微调）与要素占比定量评价。
-- **受控词表规范化**：结构化提示词标签已与配套论文中的标注框架保持一致。
+### 要素与标准色值 · Elements and reference RGB values
 
-### 不足与迭代方向
-**不足**
-- 样本量有限（63 例），且各时代、各组织方式来源分布不均。
-- 色块归一化舍去了尺度、材料与空间体验信息。
-- 串列式组织仅有 2 例、山石庭院类型仅有 3 例，对这些低频配置的生成控制仍受限制。
+| 类别 · Group | 要素 · Element | 英文标签 · Label | RGB |
+|---|---|---|---|
+| 建筑 · Architecture | 厅堂 | `hall` | 100,100,100 / 55,55,55 / 255,100,100 |
+| 建筑 · Architecture | 居室 | `residential room` | 120,120,120 / 55,55,55 |
+| 建筑 · Architecture | 楼阁 | `tower` | 55,55,55 / 255,55,0 |
+| 建筑 · Architecture | 亭榭 | `garden pavilion` | 255,255,0 |
+| 建筑 · Architecture | 连廊 | `covered corridor` | 160,0,0 |
+| 建筑 · Architecture | 隔墙 | `partition wall` | 0,0,0 |
+| 景观 · Landscape | 水体 | `water feature` | 0,127,255 |
+| 景观 · Landscape | 假山 | `rockery` | 255,10,10 |
+| 景观 · Landscape | 草地 | `lawn` | 0,220,0 |
+| 景观 · Landscape | 植被 | `vegetation` | 0,127,0 |
+| 景观 · Landscape | 硬质铺地 | `stone paving` | 210,210,210 |
 
-**后续迭代**
-- 扩充样本量，并在时代 / 结构 / 组织维度上重新平衡。
-- 补充图结构或分层语义标注，并在生成或筛选阶段引入可验证的关系约束。
-- 探索更精细的条件控制（边界、尺度），提升复杂综合布局的生成稳定性。
+厅堂与居室的前两项分别为向阳面和背阴面，厅堂第三项为山墙。楼阁分内部和边缘。部分建筑共用深灰色，边缘像素也可能偏离标准色值。区分建筑子类时需结合相邻颜色和轮廓。
 
-### 许可协议
-以 **[CC BY-NC 4.0](LICENSE)** 发布：允许在署名前提下自由共享与改编，**禁止商业用途**。
+For halls and residential rooms, the first two colors represent sunlit and shaded faces. The third hall color marks gables. Towers use interior and edge colors. Some building classes share dark gray, and edge pixels may vary. Use adjacent colors and outlines when separating architectural subclasses.
 
-### 引用
-> 论文正式发表后补全引用信息。使用本数据集请引用配套论文（详情待补）。
+## 04　引用与许可 · Citation and license
+
+数据集配套论文 · Dataset paper
+
+Luo, Y., Zhang, Z., & Huang, Y. (2026). [Structured Semantic Translation and Diffusion-Based Generation of Lingnan Courtyard Garden Spatial Layouts: A Multi-Level Evaluation Framework](https://doi.org/10.3390/buildings16173549). *Buildings*, 16(17), 3549.
+
+数据集沿用 [CC BY-NC 4.0](LICENSE)，非商业使用须署名。基础模型由使用者另备。引用工作流时，请注明[项目地址](https://github.com/Yhao-L/Lingnan-Courtyard-Dataset)及所用提交版本。
+
+The dataset retains its [CC BY-NC 4.0](LICENSE) license for noncommercial use with attribution. Users supply their own base checkpoint. When citing the workflow, include the [repository URL](https://github.com/Yhao-L/Lingnan-Courtyard-Dataset) and commit ID.
